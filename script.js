@@ -513,21 +513,19 @@ const cvRow = ({ when, title, link, where, text }, tag = "h3") => `
     </div>
   </article>`;
 
-// --- Skills: one card per category, chips ordered and tinted by level ---
-const renderSkillCard = (cat) => {
+// --- Skills: one aligned row per category (name, skills, level dots) ---
+const renderSkillRow = (cat) => {
   const level = cat.level ?? 0;
-  const chips = [...cat.skills]
+  const items = [...cat.skills]
     .sort((a, b) => b.level - a.level)   // stable: keeps the file's order within a level
     .map((skill) =>
-      `<li class="skill-chip lvl-${skill.level}">${skill.name}<span class="visually-hidden"> (level ${skill.level} of 5)</span></li>`)
-    .join("");
+      `<li class="lvl-${skill.level}">${skill.name}<span class="visually-hidden"> (level ${skill.level} of 5)</span></li>`)
+    .join(" ");
   return `
-    <article class="skill-card">
-      <div class="skill-card-head">
-        <h3 class="skill-card-title">${cat.category}</h3>
-        <span class="skill-dots" role="img" aria-label="Level ${level} of 5">${levelDots(level)}</span>
-      </div>
-      <ul class="skill-chips">${chips}</ul>
+    <article class="skill-row">
+      <h3 class="skill-cat">${cat.category}</h3>
+      <ul class="skill-list">${items}</ul>
+      <span class="skill-dots" role="img" aria-label="Level ${level} of 5">${levelDots(level)}</span>
     </article>`;
 };
 
@@ -698,7 +696,7 @@ const init = () => {
     .then((data) => {
       const container = document.getElementById("skills-container");
       if (!container) return;
-      container.innerHTML = data.map(renderSkillCard).join("");
+      container.innerHTML = data.map(renderSkillRow).join("");
     });
 };
 
