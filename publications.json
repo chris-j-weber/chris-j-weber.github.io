@@ -17,6 +17,26 @@
       "type": "co-author"
     },
     {
+      "title": "Synthetic Reference Audio: Generated Sound as an Intermediate Step to Real Library Recordings in Film Sound Design",
+      "authors": "Christoph J. Weber, Ludwig Degenhardt, Rodolfo Anes Silveira, Andreas Butz, Sylvia Rothe",
+      "date": "December 2026",
+      "sortDate": "2026-12",
+      "published": "02 December 2026",
+      "category": "Preprint",
+      "journal": "Submitted to arXiv (cs.HC)",
+      "abstract": "AI-generated audio has become very feasible in film sound design, but it affects the sound designers’ sense of authorship. We interviewed five professionals and built three concepts they envisioned into a Pro Tools plugin. Thirteen professionals then used this in their own environments for a total of almost 24 hours. When the system only marked where sound was needed (spotting), perceived authorship, psychological ownership, expressiveness, and authentic pride did not differ significantly from unaided work. When it supplied the sound (recommendation, generation), authorship, ownership, and pride fell with large effects, and real recordings fared no better than generated sound, but were preferred. We therefore developed synthetic reference audio (SRA), a method that uses generated sound only for retrieving a matching library recording. Four of five participants rated this an improvement and all expected the sound design to remain their own. Our plugin, services, and index are all open source.",
+      "link": "",
+      "project": "https://ai-sound-design.github.io/",
+      "img": "images/srapaper.jpg",
+      "additionalImages": [],
+      "tool": {
+        "title": "AI Sound Design",
+        "description": "Open-source Pro Tools plugin for AI-assisted sound design: spotting, sound recommendation, sound generation and a hybrid mode built on synthetic reference audio.",
+        "link": "https://github.com/ai-sound-design"
+      },
+      "type": "first-author"
+    },
+    {
       "title": "Evaluating Diffusion-Based Image Generation for Easy Language Accessibility",
       "authors": "Christoph J. Weber, Dominik Beyer, Sylvia Rothe",
       "date": "July 2025",
