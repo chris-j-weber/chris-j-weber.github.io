@@ -14,14 +14,16 @@
     "useSvgLogo": true
   },
   {
-    "id": "vr-setdesigner",
-    "title": "Splat Designer",
-    "subtitle": "Immersive Spatial Scenography (HFF München)",
-    "description": "A high-fidelity Virtual Reality design suite leveraging 3D Gaussian Splatting to bridge physical prop libraries and virtual production stages.",
+    "id": "virtual-splat-designer",
+    "title": "Virtual Splat Designer",
+    "subtitle": "Generative Film Set Design in VR Gaussian Splatting",
+    "description": "A production designer stands inside a photorealistic Gaussian Splat of a real filming location and dresses, restyles, relights and annotates it as a film set, using tracked hands and voice. Demo at CVMP 2026, London.",
     "status": "Research",
-    "tags": ["VR", "Gaussian Splatting", "Virtual Production", "Unity"],
+    "tags": ["VR", "Gaussian Splatting", "Generative AI", "Unity"],
     "image": "images/vr_setdesigner_preview.png",
-    "link": "https://hffmuc.github.io/vr-setdesigner/",
+    "video": "https://hffmuc.github.io/virtual-splat-designer/assets/video/virtual-splat-designer-demo.mp4",
+    "videoPoster": "https://hffmuc.github.io/virtual-splat-designer/assets/img/video-poster.jpg",
+    "link": "https://hffmuc.github.io/virtual-splat-designer/",
     "logoText": "VR",
     "useSvgLogo": false,
     "splatLogo": true

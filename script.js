@@ -468,7 +468,12 @@ const init = () => {
             </svg>`;
           brandMarkup = `<h3 class="project-card-title project-wordmark mb-0" aria-label="${proj.title}"><span class="wordmark-glyph">${glyph}</span><span class="wordmark-rest">${rest}</span></h3>`;
         } else if (proj.splatLogo) {
-          brandMarkup = `<h3 class="project-card-title project-wordmark mb-0" aria-label="${proj.title}"><span class="wordmark-glyph"><canvas class="splat-mark-canvas" aria-hidden="true"></canvas></span><span class="wordmark-rest">${rest}</span></h3>`;
+          // The particle "S" replaces the first capital S of the name, wherever
+          // it sits: "Virtual Splat Designer" → Virtual [S]plat Designer.
+          const at = Math.max(0, proj.title.indexOf("S"));
+          const lead = proj.title.slice(0, at).trim();
+          const leadMarkup = lead ? `<span class="wordmark-lead">${lead}</span>` : "";
+          brandMarkup = `<h3 class="project-card-title project-wordmark mb-0" aria-label="${proj.title}">${leadMarkup}<span class="wordmark-glyph"><canvas class="splat-mark-canvas" aria-hidden="true"></canvas></span><span class="wordmark-rest">${proj.title.slice(at + 1)}</span></h3>`;
         } else {
           brandMarkup = `<span class="project-logo-mark vr-setdesigner-mark">${proj.logoText}</span><h3 class="project-card-title mb-0">${proj.title}</h3>`;
         }

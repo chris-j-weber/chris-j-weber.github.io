@@ -393,8 +393,8 @@ a:hover { color: #b9c6ff; }
 }
 .vr-setdesigner-mark { color: var(--accent-soft); }
 
-/* Wordmark lockup: a coloured glyph stands in for the first letter of the
-   name, the rest of the name follows as text (no square badge). */
+/* Wordmark lockup: a coloured glyph stands in for one letter of the name
+   (usually the first), the rest of the name is text (no square badge). */
 .project-wordmark {
   display: inline-flex;
   align-items: center;
@@ -414,6 +414,9 @@ a:hover { color: #b9c6ff; }
   margin: -0.16em -0.42em -0.16em -0.3em;   /* trim the glow padding so the "S" hugs the text */
 }
 .wordmark-rest { line-height: 1; }
+/* Words ahead of the glyph ("Virtual" in "Virtual Splat Designer"). The margin
+   plus the glyph's own glow padding adds up to one word space. */
+.wordmark-lead { line-height: 1; margin-right: 0.1em; }
 
 .project-card-title {
   font-weight: 600;
@@ -453,7 +456,8 @@ a:hover { color: #b9c6ff; }
   background: var(--live);
   box-shadow: 0 0 8px var(--live);
 }
-.bg-research { color: var(--accent-soft); border-color: rgba(142, 166, 255, 0.3); background: rgba(142, 166, 255, 0.08); }
+/* Dark tint (like .bg-live) so the badge stays legible over bright footage. */
+.bg-research { color: var(--accent-soft); border-color: rgba(142, 166, 255, 0.4); background: rgba(12, 16, 36, 0.6); }
 
 .project-card-subtitle {
   font-weight: 500;
