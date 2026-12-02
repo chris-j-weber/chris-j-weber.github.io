@@ -1,5 +1,5 @@
 // Bump this when data/assets change so browsers fetch fresh files.
-const ASSET_VERSION = "5";
+const ASSET_VERSION = "6";
 const dataUrl = (name) => `${name}?v=${ASSET_VERSION}`;
 
 // --- UI enhancements: reveal-on-scroll, subtle parallax, scrollspy ---
@@ -410,10 +410,12 @@ const init = () => {
               <div class="d-flex gap-2 flex-wrap mt-3">
                 ${pub.link ? `<a href="${pub.link}" class="btn btn-outline-primary btn-sm px-3" target="_blank">📄 PDF</a>` : ""}
                 ${pub.doi ? `<a href="${pub.doi}" class="btn btn-outline-primary btn-sm px-3" target="_blank">DOI</a>` : ""}
+                ${pub.poster ? `<a href="${pub.poster}" class="btn btn-outline-primary btn-sm px-3" target="_blank">🖼️ Poster</a>` : ""}
+                ${pub.project ? `<a href="${pub.project}" class="btn btn-outline-primary btn-sm px-3" target="_blank">🔗 Project page</a>` : ""}
               </div>
             </div>
             <div class="col-md-4">
-              ${pub.img ? `<img src="${pub.img}" class="img-fluid project-img-main" alt="${pub.title}">` : ""}
+              ${pub.img ? `<img src="${pub.img}" class="img-fluid project-img-main" alt="${pub.title}" loading="lazy">` : ""}
             </div>
           </div>
         </div>

@@ -1,7 +1,24 @@
 [
     {
+      "title": "Virtual Splat Designer: Generative Film Set Design in VR Gaussian Splatting",
+      "authors": "Pauline Leininger, Christoph J. Weber",
+      "date": "December 2026",
+      "sortDate": "2026-12",
+      "published": "8–9 December 2026",
+      "category": "Demo",
+      "conference": "CVMP 2026: The 23rd ACM SIGGRAPH European Conference on Visual Media Production",
+      "location": "London, UK",
+      "abstract": "Set design for film binds to a real room, yet almost every decision about it is made away from it, from photographs, floor plans and memory. We demonstrate Virtual Splat Designer, in which a production designer stands inside a photorealistic 3D Gaussian Splatting capture of a real filming location and dresses, restyles, relights and annotates it as a film set, using tracked hands and voice alone. The system was designed together with professional set designers, from formative interviews through hands-on sessions and an expert workshop.",
+      "link": "",
+      "poster": "https://hffmuc.github.io/virtual-splat-designer/assets/docs/virtual-splat-designer-poster.pdf",
+      "project": "https://hffmuc.github.io/virtual-splat-designer/",
+      "img": "images/vsdposter.jpg",
+      "additionalImages": [],
+      "type": "co-author"
+    },
+    {
       "title": "Evaluating Diffusion-Based Image Generation for Easy Language Accessibility",
-      "authors": "Christoph Johannes, Dominik Beyer, Sylvia Rothe",
+      "authors": "Christoph J. Weber, Dominik Beyer, Sylvia Rothe",
       "date": "July 2025",
       "sortDate": "2025-07",
       "published": "06 July 2025",
@@ -9,7 +26,7 @@
       "pages": "32–40",
       "isbn": "978-1-68558-330-9",
       "location": "Venice, Italy",
-      "abstract": "Easy Language is a linguistic resource designed to facilitate comprehension for individuals with learning impairments and non-native speakers... (Abstract gekürzt für Übersichtlichkeit).",
+      "abstract": "Easy Language is a linguistic resource designed to facilitate comprehension for individuals with learning impairments and non-native speakers. This paper investigates whether diffusion-based image generation can meet its stylistic and semantic requirements: a Stable Diffusion model was fine-tuned to produce images in a minimal, symbol-like style and evaluated in two user studies. Participants were generally unable to distinguish AI-generated from original symbols and correctly interpreted most of the illustrated concepts, while certain abstract or emotionally nuanced concepts remain challenging to represent.",
       "link": "https://www.thinkmind.org/library/AIMEDIA/AIMEDIA_2025/aimedia_2025_1_60_40041.html",
       "img": "images/easylangpaper.png", 
       "type": "first-author"
@@ -40,7 +57,7 @@
       "sortDate": "2025-06",
       "published": "31 May 2025",
       "conference": "IMX '25: Proceedings of the 2025 ACM International Conference on Interactive Media Experiences",
-      "abstract": "This paper presents a structured, collaborative AI image generation workflow that emphasizes user control and creative authorship. A user study with 30 participants found that stepwise generation workflows increased artistic ownership, satisfaction, and alignment with personal vision compared to traditional text-to-image tools. Results suggest that balancing automation and control is key to meaningful human–AI co-creation in artistic contexts.",
+      "abstract": "Common music visualizers rely on simplistic algorithms that only react to instantaneous changes in the audio signal and fail to capture musical attributes that evolve over time, such as mood and emotion. This paper presents an AI-driven system that integrates Music Information Retrieval, Large Language Models, and Image Generation Models to produce meaningful, audio-reactive visualizations from real-time audio input. A study with hearing, deaf and hard-of-hearing participants found a moderate correlation between the emotional responses to the music and those evoked by the visualizations, and a strong potential for such systems to enhance music experiences.",
       "doi": "https://doi.org/10.1145/3706370.3727869",
       "link": "https://www.researchgate.net/publication/392272709_An_AI-driven_Music_Visualization_System_for_Generating_Meaningful_Audio-Responsive_Visuals_in_Real-Time",
       "img": "images/musicvispaper.png",
@@ -62,11 +79,11 @@
       "conference": "IMX '25: Proceedings of the 2025 ACM International Conference on Interactive Media Experiences",
       "abstract": "This paper explores the creative and practical potential of AI-generated 3D environments in virtual film production. In a pilot study with 15 film professionals, we evaluated three environment types—Depth Mesh, 360° Panoramic Meshes, and Gaussian Splatting—within established VP workflows. Results show that different formats support distinct production stages, highlighting both the promise and current limitations of AI in VP. Our Unreal Engine-based prototype, EnVisualAIzer, aims to broaden access to advanced tools and foster inclusive, interdisciplinary collaboration.",
       "doi": "https://doi.org/10.1145/3706370.3727853",
-      "link": "",
+      "link": "https://www.researchgate.net/publication/392273743_Understanding_Creative_Potential_and_Use_Cases_of_AI-Generated_Environments_for_Virtual_Film_Productions_Insights_from_Industry_Professionals",
       "img": "images/vppaper.png",
       "additionalImages": [],
       "tool": {
-        "title": "https://www.researchgate.net/publication/392273743_Understanding_Creative_Potential_and_Use_Cases_of_AI-Generated_Environments_for_Virtual_Film_Productions_Insights_from_Industry_Professionals",
+        "title": "",
         "description": "",
         "link": ""
       },
