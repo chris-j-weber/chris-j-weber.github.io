@@ -79,7 +79,9 @@ const initUiEnhancements = () => {
           }
         });
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+      // Threshold 0: a long list on a phone can be taller than the screen, so
+      // it would never show a fixed share of itself at once.
+      { rootMargin: "0px 0px -10% 0px", threshold: 0 }
     );
     revealEls.forEach((el) => observer.observe(el));
   }
@@ -95,27 +97,6 @@ const initUiEnhancements = () => {
       });
     });
   }
-};
-
-// --- Fit a timeline's rail so it spans only from the first dot to the last ---
-const fitTimelineRail = (container) => {
-  if (!container) return;
-  const apply = () => {
-    const entries = container.querySelectorAll(".timeline-entry");
-    if (!entries.length) return;
-    const dotCenter = 11; // dot top (7px) + ~half the 9px dot
-    const top = entries[0].offsetTop + dotCenter;
-    // Anchor the rail at the first dot (closed top); let it run open to the bottom.
-    const height = Math.max(0, container.clientHeight - top);
-    container.style.setProperty("--rail-top", `${top}px`);
-    container.style.setProperty("--rail-height", `${height}px`);
-  };
-  apply();
-  let t = null;
-  window.addEventListener("resize", () => {
-    clearTimeout(t);
-    t = setTimeout(apply, 150);
-  }, { passive: true });
 };
 
 // --- Scroll-linked motion for project images (top-left stays pinned) ---
@@ -377,58 +358,181 @@ const initProjectCarousel = ({ carousel, track, prevBtn, nextBtn, dots }) => {
   }, { passive: true });
 };
 
+// --- Rendering helpers ---
+// Escape text that ends up inside an HTML attribute.
+const escAttr = (s) => String(s ?? "")
+  .replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const levelDots = (level) => Array.from({ length: 5 }, (_, i) =>
+  `<span class="${i < level ? "dot filled" : "dot"}"></span>`).join("");
+
+// --- Publications: one list where venue, authors and links are always visible ---
+const OWN_NAME = /^Christoph (J\.|Johannes) Weber$/;
+
+// "IMX '25: Proceedings of …" -> { short: "IMX '25", long: "Proceedings of …" }
+const splitVenue = (venue = "") => {
+  const i = venue.indexOf(": ");
+  return i === -1 ? { short: "", long: venue } : { short: venue.slice(0, i), long: venue.slice(i + 2) };
+};
+
+// Entries other than regular papers carry a category ("Demo", "Preprint", …).
+const pubKind = (pub) => (pub.category && pub.category !== "Article" ? pub.category : "");
+
+// Small list thumbnails live in images/thumbs/ under the same name (as .jpg);
+// when one is missing the full image is loaded instead (see the error handler).
+const pubThumb = (pub) =>
+  pub.thumb || pub.img.replace(/^images\//, "images/thumbs/").replace(/\.\w+$/, ".jpg");
+
+const renderPublication = (pub, index) => {
+  const venue = splitVenue(pub.conference || pub.journal);
+  const kind = pubKind(pub);
+  const primary = pub.link || pub.poster || pub.doi || pub.project || "";
+  const authors = (pub.authors || "").split(/,\s*/).filter(Boolean)
+    .map((name) => (OWN_NAME.test(name) ? `<strong class="me">${name}</strong>` : name))
+    .join(", ");
+  const where = [venue.long, pub.location, pub.pages ? `pp. ${pub.pages}` : ""].filter(Boolean).join(" · ");
+  const tool = pub.tool && pub.tool.link ? pub.tool : null;
+  const abstractId = `pub-abstract-${index}`;
+
+  const action = (href, icon, label, title = "") =>
+    `<a class="pub-action" href="${escAttr(href)}" target="_blank" rel="noopener"${title ? ` title="${escAttr(title)}"` : ""}><i class="${icon}" aria-hidden="true"></i>${label}</a>`;
+
+  const actions = [
+    pub.link ? action(pub.link, "fas fa-file-lines", "PDF") : "",
+    pub.doi ? action(pub.doi, "fas fa-arrow-up-right-from-square", "DOI") : "",
+    pub.poster ? action(pub.poster, "fas fa-image", "Poster") : "",
+    pub.project ? action(pub.project, "fas fa-globe", "Project page") : "",
+    tool ? action(tool.link, /github\.com/.test(tool.link) ? "fab fa-github" : "fas fa-wand-magic-sparkles",
+      tool.title || "Tool", tool.description) : "",
+    pub.abstract
+      ? `<button type="button" class="pub-action pub-toggle" aria-expanded="false" aria-controls="${abstractId}"><i class="fas fa-chevron-down" aria-hidden="true"></i>Abstract</button>`
+      : "",
+  ].join("");
+
+  // Entries without an image get a neutral document icon in the same slot.
+  const thumbImg = pub.img
+    ? `<img src="${escAttr(pubThumb(pub))}" data-full="${escAttr(pub.img)}" alt="" loading="lazy" decoding="async">`
+    : `<i class="fas fa-file-lines"></i>`;
+  // The thumbnail repeats the title's link, so it is hidden from keyboard and screen readers.
+  const thumb = primary
+    ? `<a class="pub-thumb" href="${escAttr(primary)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${thumbImg}</a>`
+    : `<span class="pub-thumb" aria-hidden="true">${thumbImg}</span>`;
+
+  const title = primary
+    ? `<a href="${escAttr(primary)}" target="_blank" rel="noopener">${pub.title}</a>`
+    : pub.title;
+
+  return `
+    <li class="pub" data-type="${escAttr(pub.type)}">
+      ${thumb}
+      <div class="pub-body">
+        <div class="pub-meta">
+          ${venue.short ? `<span class="pub-chip pub-venue">${venue.short}</span>` : ""}
+          ${kind ? `<span class="pub-chip">${kind}</span>` : ""}
+          ${pub.bestPaperAward ? `<span class="pub-chip pub-award"><i class="fas fa-trophy" aria-hidden="true"></i>Best Paper Award</span>` : ""}
+          <span class="pub-date">${pub.published || pub.date || ""}</span>
+        </div>
+        <h3 class="pub-title">${title}</h3>
+        ${authors ? `<p class="pub-authors">${authors}</p>` : ""}
+        ${where ? `<p class="pub-where">${where}</p>` : ""}
+        ${actions ? `<div class="pub-actions">${actions}</div>` : ""}
+        ${pub.abstract ? `<div class="pub-abstract" id="${abstractId}" hidden><p>${pub.abstract}</p></div>` : ""}
+      </div>
+    </li>`;
+};
+
+const initPublications = (pubs) => {
+  const list = document.getElementById("pub-list");
+  const filters = document.getElementById("pub-filters");
+  if (!list) return;
+
+  const sorted = [...pubs].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+  list.innerHTML = sorted.map(renderPublication).join("");
+
+  // A missing thumbnail falls back to the full-size image (error events don't
+  // bubble, hence the capturing listener).
+  list.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName === "IMG" && img.dataset.full) {
+      img.src = img.dataset.full;
+      delete img.dataset.full;
+    }
+  }, true);
+
+  // Abstracts expand in place.
+  list.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pub-toggle");
+    if (!btn) return;
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!panel) return;
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+  });
+
+  // Authorship filter with counts.
+  if (filters) {
+    const options = [["all", "All"], ["first-author", "First author"], ["co-author", "Co-author"]];
+    filters.innerHTML = options.map(([key, label], i) => {
+      const count = key === "all" ? sorted.length : sorted.filter((p) => p.type === key).length;
+      return `<button type="button" class="filter-btn" data-filter="${key}" aria-pressed="${i === 0}">${label}<span class="count">${count}</span></button>`;
+    }).join("");
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filters.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const key = btn.dataset.filter;
+      list.querySelectorAll(".pub").forEach((item) => {
+        item.hidden = key !== "all" && item.dataset.type !== key;
+      });
+    });
+  }
+
+  // Hero pill: point at the newest entry.
+  const latest = sorted[0];
+  const pill = document.getElementById("hero-latest");
+  if (latest && pill) {
+    const venue = splitVenue(latest.conference || latest.journal).short;
+    const label = [pubKind(latest) || "Paper", venue].filter(Boolean).join(" at ");
+    pill.querySelector(".hero-latest-text").innerHTML =
+      `<span class="hero-latest-venue">${label}</span> ${latest.title}`;
+    pill.classList.remove("is-empty");
+  }
+};
+
+// --- CV rows (talks, experience, education): date left, entry right ---
+const cvRow = ({ when, title, link, where, text }, tag = "h3") => `
+  <article class="cv-row">
+    <div class="cv-when">${when || ""}</div>
+    <div class="cv-what">
+      <${tag} class="cv-title">${link
+        ? `<a href="${escAttr(link)}" target="_blank" rel="noopener">${title}<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
+        : title}</${tag}>
+      ${where ? `<div class="cv-where">${where}</div>` : ""}
+      ${text ? `<p>${text}</p>` : ""}
+    </div>
+  </article>`;
+
+// --- Skills: one card per category, chips ordered and tinted by level ---
+const renderSkillCard = (cat) => {
+  const level = cat.level ?? 0;
+  const chips = [...cat.skills]
+    .sort((a, b) => b.level - a.level)   // stable: keeps the file's order within a level
+    .map((skill) =>
+      `<li class="skill-chip lvl-${skill.level}">${skill.name}<span class="visually-hidden"> (level ${skill.level} of 5)</span></li>`)
+    .join("");
+  return `
+    <article class="skill-card">
+      <div class="skill-card-head">
+        <h3 class="skill-card-title">${cat.category}</h3>
+        <span class="skill-dots" role="img" aria-label="Level ${level} of 5">${levelDots(level)}</span>
+      </div>
+      <ul class="skill-chips">${chips}</ul>
+    </article>`;
+};
+
 const init = () => {
   initUiEnhancements();
-
-  // Helper to create one publication block with image + optional toggle
-  const createPublicationBlock = (pub, index) => {
-    const idSuffix = `${pub.type.replace("-", "")}${index}`;
-    const awardBadge = pub.bestPaperAward
-      ? '<span class="badge bg-warning text-dark ms-2">🏆 Best Paper Award</span>'
-      : '';
-
-    const collapsedHeader = `
-      <div class="d-flex align-items-start publication-header collapsed"
-          data-bs-toggle="collapse" data-bs-target="#details-${idSuffix}" 
-          aria-expanded="false" aria-controls="details-${idSuffix}">
-        <span class="collapse-icon mt-1">▸</span>
-        <div class="ms-2">
-          <span class="fw-semibold">${pub.title}</span> ${awardBadge}
-          <div class="text-muted small mt-1">${pub.published || pub.date} • ${pub.category || "Article"}</div>
-        </div>
-      </div>
-    `;
-
-    const expandedContent = `
-      <div class="collapse mt-3" id="details-${idSuffix}">
-        <div class="publication-details-box">
-          <div class="row g-3 align-items-start">
-            <div class="col-md-8">
-              ${pub.journal ? `<p class="mb-2"><strong>Journal:</strong> ${pub.journal}</p>` : ""}
-              ${pub.conference ? `<p class="mb-2"><strong>Conference:</strong> ${pub.conference}</p>` : ""}
-              ${pub.abstract ? `<p class="mb-3"><strong>Abstract:</strong> ${pub.abstract}</p>` : ""}
-              <div class="d-flex gap-2 flex-wrap mt-3">
-                ${pub.link ? `<a href="${pub.link}" class="btn btn-outline-primary btn-sm px-3" target="_blank">📄 PDF</a>` : ""}
-                ${pub.doi ? `<a href="${pub.doi}" class="btn btn-outline-primary btn-sm px-3" target="_blank">DOI</a>` : ""}
-                ${pub.poster ? `<a href="${pub.poster}" class="btn btn-outline-primary btn-sm px-3" target="_blank">🖼️ Poster</a>` : ""}
-                ${pub.project ? `<a href="${pub.project}" class="btn btn-outline-primary btn-sm px-3" target="_blank">🔗 Project page</a>` : ""}
-              </div>
-            </div>
-            <div class="col-md-4">
-              ${pub.img ? `<img src="${pub.img}" class="img-fluid project-img-main" alt="${pub.title}" loading="lazy">` : ""}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    return `
-      <div class="publication-entry">
-        ${collapsedHeader}
-        ${expandedContent}
-      </div>
-    `;
-  };
 
   // Load projects — rendered as a horizontal, rotating carousel
   fetch(dataUrl("projects.json"))
@@ -549,199 +653,52 @@ const init = () => {
       initCardVideos(Array.from(track.querySelectorAll(".project-card-video")));
       initSplatMarks(Array.from(track.querySelectorAll(".splat-mark-canvas")));
     });
-
   // Load publications
   fetch(dataUrl("publications.json"))
     .then((response) => response.json())
-    .then((data) => {
-      const firstAuthorContainer = document.getElementById("accordionFirstAuthor");
-      const coAuthorContainer = document.getElementById("accordionCoAuthor");
-      const allAuthorContainer = document.getElementById("accordionAllAuthor");
-
-      // Sort subsets
-      const firstPubs = data.filter(p => p.type === "first-author").sort((a, b) => b.sortDate.localeCompare(a.sortDate));
-      const coPubs = data.filter(p => p.type === "co-author").sort((a, b) => b.sortDate.localeCompare(a.sortDate));
-      const allPubs = [...data].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
-
-      firstPubs.forEach((pub, i) => {
-        firstAuthorContainer.innerHTML += createPublicationBlock(pub, i, firstPubs.length);
-      });
-
-      coPubs.forEach((pub, i) => {
-        coAuthorContainer.innerHTML += createPublicationBlock(pub, i, coPubs.length);
-      });
-
-      allPubs.forEach((pub, i) => {
-        allAuthorContainer.innerHTML += createPublicationBlock(pub, i, allPubs.length);
-      });
-
-      // Add collapse event listeners for rotation
-      document.querySelectorAll('.publication-header').forEach(header => {
-        const icon = header.querySelector('.collapse-icon');
-        const collapseId = header.getAttribute('data-bs-target');
-        const collapseEl = document.querySelector(collapseId);
-        
-        if (!collapseEl) return;
-
-        collapseEl.addEventListener('show.bs.collapse', () => {
-          icon.classList.add('rotate');
-        });
-        collapseEl.addEventListener('hide.bs.collapse', () => {
-          icon.classList.remove('rotate');
-        });
-      });
-
-      // Add toggle button functionality (if any exist)
-      document.querySelectorAll(".toggle-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          setTimeout(() => {
-            const target = document.getElementById(btn.getAttribute("data-bs-target").replace("#", ""));
-            const expanded = target.classList.contains("show");
-            btn.innerHTML = expanded ? "🔼 Hide Info" : "🔽 More Info";
-          }, 350);
-        });
-      });
-    });
+    .then(initPublications);
 
   // Load talks
   fetch(dataUrl("talks.json"))
     .then((response) => response.json())
     .then((data) => {
       const container = document.getElementById("talks-container");
-      data.forEach((talk) => {
-        const talkDiv = document.createElement("div");
-        talkDiv.classList.add("timeline-entry");
-        talkDiv.innerHTML = `
-          <h5 class="title">
-            ${talk.link ? `<a href="${talk.link}" target="_blank">${talk.title}</a>` : `${talk.title}`}
-          </h5>
-          <div class="context">${talk.location} · ${talk.date}</div>
-          <p>${talk.description}</p>
-        `;
-        container.appendChild(talkDiv);
-      });
-      fitTimelineRail(container);
+      if (!container) return;
+      container.innerHTML = data.map((talk) => cvRow({
+        when: talk.date,
+        title: talk.title,
+        link: talk.link,
+        where: talk.location,
+        text: talk.description,
+      })).join("");
     });
 
-  // Load experience
+  // Load experience — work first, then education, each under its own label
   fetch(dataUrl("experience.json"))
     .then((response) => response.json())
     .then((data) => {
       const container = document.getElementById("experience-container");
-
-      // Group into Work vs Education for clean timeline representation
-      const workLabel = document.createElement("div");
-      workLabel.className = "timeline-section-header mb-4 fw-bold text-uppercase";
-      workLabel.style.fontSize = "0.75rem";
-      workLabel.style.letterSpacing = "0.08em";
-      workLabel.style.color = "var(--text-faint)";
-      workLabel.style.paddingLeft = "0.15rem";
-      workLabel.innerText = "Work Experience";
-      container.appendChild(workLabel);
-
-      data.forEach((exp, index) => {
-        const expDiv = document.createElement("div");
-        expDiv.classList.add("timeline-entry");
-
-        expDiv.innerHTML = `
-          <h5 class="title mb-1">${exp.role}</h5>
-          <div class="context">${exp.organization} · ${exp.duration}</div>
-          ${exp.description ? `<p class="mb-0">${exp.description}</p>` : ""}
-        `;
-
-        container.appendChild(expDiv);
-
-        const next = data[index + 1];
-        if (exp.type === "work" && next && next.type === "education") {
-          const eduLabel = document.createElement("div");
-          eduLabel.className = "timeline-section-header my-4 pt-2 fw-bold text-uppercase";
-          eduLabel.style.fontSize = "0.75rem";
-          eduLabel.style.letterSpacing = "0.08em";
-          eduLabel.style.color = "var(--text-faint)";
-          eduLabel.style.paddingLeft = "0.15rem";
-          eduLabel.innerText = "Education";
-          container.appendChild(eduLabel);
-        }
-      });
-      fitTimelineRail(container);
+      if (!container) return;
+      const group = (label, type) => {
+        const rows = data.filter((exp) => exp.type === type);
+        if (!rows.length) return "";
+        return `<h3 class="cv-group">${label}</h3>` + rows.map((exp) => cvRow({
+          when: exp.duration,
+          title: exp.role,
+          where: exp.organization,
+          text: exp.description,
+        }, "h4")).join("");
+      };
+      container.innerHTML = group("Work experience", "work") + group("Education", "education");
     });
 
   // Load skills
   fetch(dataUrl("skills.json"))
-    .then(response => response.json())
-    .then(data => {
+    .then((response) => response.json())
+    .then((data) => {
       const container = document.getElementById("skills-container");
       if (!container) return;
-
-      data.forEach((cat, index) => {
-        const catLevel = cat.level ?? 0;
-        const avgDots = Array.from({ length: 5 }, (_, i) => {
-          const filled = i < catLevel ? "dot filled" : "dot";
-          return `<span class="${filled}"></span>`;
-        }).join("");
-
-        const collapseId = `skills-collapse-${index}`;
-        const iconId = `icon-${index}`;
-
-        const catWrapper = document.createElement("div");
-        catWrapper.classList.add("mb-2");
-
-        // Group skills by level, sorted descending
-        const groupedSkills = cat.skills
-          .reduce((groups, skill) => {
-            if (!groups[skill.level]) groups[skill.level] = [];
-            groups[skill.level].push(skill.name);
-            return groups;
-          }, {});
-
-        const sortedSkillBlocks = Object.entries(groupedSkills)
-          .sort((a, b) => b[0] - a[0]) // Level descending
-          .map(([level, names]) => {
-            names.sort((a, b) => b.localeCompare(a)); // Alphabetical descending
-
-            const dots = Array.from({ length: 5 }, (_, i) => {
-              const filled = i < level ? "dot filled" : "dot";
-              return `<span class="${filled}"></span>`;
-            }).join("");
-
-            return `
-              <div class="skill-row d-flex justify-content-between align-items-center mb-2">
-                <span class="skill-name">${names.join(", ")}</span>
-                <span class="skill-dots d-flex">${dots}</span>
-              </div>
-            `;
-          }).join("");
-
-        catWrapper.innerHTML = `
-          <div class="d-flex justify-content-between align-items-center category-header" role="button"
-               data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="false"
-               aria-controls="${collapseId}">
-            <div class="d-flex align-items-center gap-2">
-              <span id="${iconId}" class="collapse-icon">▸</span>
-              <h5 class="fw-semibold mb-0">${cat.category}</h5>
-            </div>
-            <div class="skill-dots d-flex">${avgDots}</div>
-          </div>
-
-          <div class="collapse mt-2" id="${collapseId}">
-            ${sortedSkillBlocks}
-          </div>
-        `;
-
-        container.appendChild(catWrapper);
-
-        // Add event listener for skills chevron rotation
-        const collapseEl = catWrapper.querySelector(`#${collapseId}`);
-        const iconEl = catWrapper.querySelector(`#${iconId}`);
-        if (collapseEl && iconEl) {
-          collapseEl.addEventListener('show.bs.collapse', () => {
-            iconEl.classList.add('rotate');
-          });
-          collapseEl.addEventListener('hide.bs.collapse', () => {
-            iconEl.classList.remove('rotate');
-          });
-        }
-      });
+      container.innerHTML = data.map(renderSkillCard).join("");
     });
 };
 

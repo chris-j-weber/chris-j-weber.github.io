@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Christoph J. Weber – AI & Film Portfolio</title>
+  <meta name="description" content="Christoph J. Weber, PhD researcher in AI & Film at HFF Munich and LMU Munich. Projects, publications, talks and teaching on generative AI tools for film production.">
+  <meta name="theme-color" content="#08080b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Christoph J. Weber – AI & Film Research">
+  <meta property="og:description" content="PhD researcher in AI & Film at HFF Munich and LMU Munich. Projects, publications, talks and teaching on generative AI tools for film production.">
+  <meta property="og:url" content="https://chris-j-weber.github.io/">
+  <meta property="og:image" content="https://chris-j-weber.github.io/images/profile.png">
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Google Fonts (Inter as SF Pro fallback on non-Apple devices) -->
@@ -14,13 +21,14 @@
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="style.css?v=14" rel="stylesheet">
+  <link href="style.css?v=16" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=12">
   <link rel="alternate icon" type="image/x-icon" href="favicon.ico?v=12">
   </head>
 <body id="top">
 
   <div class="ambient" aria-hidden="true"></div>
+  <a class="skip-link" href="#projects">Skip to content</a>
 
   <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
@@ -43,146 +51,140 @@
   </nav>
 
   <!-- Hero -->
-  <section class="hero" id="about">
+  <header class="hero" id="about">
     <div class="container hero-inner">
-      <div class="hero-avatar" data-parallax="0.06">
-        <img src="images/profile.png" alt="Portrait of Christoph J. Weber">
-      </div>
-      <p class="eyebrow reveal">AI &amp; Film Research</p>
-      <h1 class="hero-title reveal">Christoph J. Weber</h1>
-      <p class="hero-subtitle reveal">
-        PhD Researcher in AI &amp; Film at <strong>HFF Munich</strong>.<br class="d-none d-md-inline">
-        PhD Student in HCI at <strong>LMU Munich</strong>.
-      </p>
-      <p class="hero-meta reveal">
-        B.Sc. Computational Linguistics · M.Sc. Computer Science, LMU Munich
-      </p>
+      <div class="hero-text">
+        <!-- Filled from publications.json with the newest entry; stays invisible if that fails. -->
+        <a class="hero-latest is-empty reveal" id="hero-latest" href="#research">
+          <span class="hero-latest-tag">Latest</span>
+          <span class="hero-latest-text"></span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <h1 class="hero-title reveal">Christoph J. Weber</h1>
+        <p class="hero-subtitle reveal">
+          PhD Researcher in AI &amp; Film at <strong>HFF Munich</strong>.<br class="d-none d-md-inline">
+          PhD Student in HCI at <strong>LMU Munich</strong>.
+        </p>
+        <p class="hero-lead reveal">
+          I research AI for film production, building generative and assistive tools for
+          creators, from scriptwriting and set design to sound.
+        </p>
 
-      <div class="social-links-row reveal">
-        <a href="https://www.hff-muenchen.de/de_DE/lehrstuhl-ki-team" target="_blank" class="btn-social" title="AI Chair — HFF Munich" aria-label="AI Chair at HFF Munich"><i class="fas fa-briefcase"></i></a>
-        <a href="https://www.linkedin.com/in/christoph-j-weber/" target="_blank" class="btn-social" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/chris-j-weber" target="_blank" class="btn-social" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://scholar.google.com/citations?user=oUQxF1EAAAAJ" target="_blank" class="btn-social" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-        <a href="https://dl.acm.org/profile/99661240538" target="_blank" class="btn-social" title="ACM DL" aria-label="ACM Digital Library"><i class="fas fa-university"></i></a>
-        <a href="https://www.researchgate.net/profile/Christoph-Weber-37" target="_blank" class="btn-social" title="ResearchGate" aria-label="ResearchGate"><i class="fab fa-researchgate"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Projects -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Work</p>
-        <h2 class="section-title">Featured Projects</h2>
-      </div>
-      <div id="project-grid-container" class="reveal">
-        <!-- Project cards are rendered here -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Research & Publications -->
-  <section class="section" id="research">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Publications</p>
-        <h2 class="section-title">Research &amp; Publications</h2>
-      </div>
-      <div class="panel reveal">
-        <ul class="nav nav-tabs mb-0" id="pubTab" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all-authors" type="button" role="tab">All</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="first-tab" data-bs-toggle="tab" data-bs-target="#first-author" type="button" role="tab">First Author</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="co-tab" data-bs-toggle="tab" data-bs-target="#co-author" type="button" role="tab">Co-Author</button>
-          </li>
+        <ul class="link-row reveal" aria-label="Profiles">
+          <li><a class="link-pill" href="https://www.hff-muenchen.de/de_DE/lehrstuhl-ki-team" target="_blank" rel="noopener"><i class="fas fa-briefcase" aria-hidden="true"></i>AI Chair, HFF Munich</a></li>
+          <li><a class="link-pill" href="https://scholar.google.com/citations?user=oUQxF1EAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
+          <li><a class="link-pill" href="https://github.com/chris-j-weber" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+          <li><a class="link-pill" href="https://www.linkedin.com/in/christoph-j-weber/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a></li>
+          <li><a class="link-pill" href="https://dl.acm.org/profile/99661240538" target="_blank" rel="noopener"><i class="fas fa-university" aria-hidden="true"></i>ACM DL</a></li>
+          <li><a class="link-pill" href="https://www.researchgate.net/profile/Christoph-Weber-37" target="_blank" rel="noopener"><i class="fab fa-researchgate" aria-hidden="true"></i>ResearchGate</a></li>
         </ul>
+      </div>
 
-        <div class="tab-content">
-          <div class="tab-pane fade show active" id="all-authors" role="tabpanel" aria-labelledby="all-tab">
-            <div class="accordion" id="accordionAllAuthor"></div>
+      <div class="hero-portrait reveal">
+        <img src="images/profile.png" alt="Portrait of Christoph J. Weber" width="557" height="558">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Featured Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <div id="project-grid-container" class="reveal">
+          <!-- Project cards are rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Publications -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Research &amp; Publications</h2>
+          <div class="section-aside pub-filters" id="pub-filters" role="group" aria-label="Filter publications by authorship"></div>
+        </div>
+        <ol class="pub-list reveal" id="pub-list"></ol>
+      </div>
+    </section>
+
+    <!-- Courses & Talks -->
+    <section class="section" id="talks">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Courses &amp; Talks</h2>
+        </div>
+        <div class="cv-list reveal" id="talks-container"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+        <div class="cv-list cv-list-wide reveal" id="experience-container"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Skills</h2>
+          <p class="section-aside section-note">Brighter entries mark deeper experience</p>
+        </div>
+        <div class="skill-grid reveal" id="skills-container"></div>
+      </div>
+    </section>
+
+    <!-- Fun Facts -->
+    <section class="section" id="funfacts">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Beyond Work</h2>
+        </div>
+        <div class="fun-fact-grid reveal">
+          <div class="fun-fact-card">
+            <span class="fun-fact-icon" aria-hidden="true"><i class="fas fa-film"></i></span>
+            <p>Check out my film reviews and diary on <a href="https://letterboxd.com/ChrisJW87/" target="_blank" rel="noopener">Letterboxd</a>.</p>
           </div>
-          <div class="tab-pane fade" id="first-author" role="tabpanel">
-            <div class="accordion" id="accordionFirstAuthor"></div>
+          <div class="fun-fact-card">
+            <span class="fun-fact-icon" aria-hidden="true"><i class="fas fa-server"></i></span>
+            <p>Enthusiastic about self-hosting—running my own services and experimenting with home servers.</p>
           </div>
-          <div class="tab-pane fade" id="co-author" role="tabpanel">
-            <div class="accordion" id="accordionCoAuthor"></div>
+          <div class="fun-fact-card">
+            <span class="fun-fact-icon" aria-hidden="true"><i class="fas fa-person-skiing"></i></span>
+            <p>Enjoy skiing and snowboarding in the mountains as well as exploring nature trails.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Courses & Talks -->
-  <section class="section" id="talks">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Teaching</p>
-        <h2 class="section-title">Courses &amp; Talks</h2>
-      </div>
-      <div class="panel reveal">
-        <div id="talks-container"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience & Education -->
-  <section class="section" id="experience">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Career</p>
-        <h2 class="section-title">Experience &amp; Education</h2>
-      </div>
-      <div class="panel reveal">
-        <div id="experience-container"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section class="section" id="skills">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Expertise</p>
-        <h2 class="section-title">Skills</h2>
-      </div>
-      <div class="panel reveal">
-        <div id="skills-container"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fun Facts -->
-  <section class="section" id="funfacts">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Beyond Work</p>
-        <h2 class="section-title">Fun Facts</h2>
-      </div>
-      <div class="fun-fact-grid reveal">
-        <div class="fun-fact-card">
-          <span class="fun-fact-icon">🎥</span>
-          <p>Check out my film reviews and diary on <a href="https://letterboxd.com/ChrisJW87/" target="_blank">Letterboxd</a>.</p>
-        </div>
-        <div class="fun-fact-card">
-          <span class="fun-fact-icon">🖥️</span>
-          <p>Enthusiastic about self-hosting—running my own services and experimenting with home servers.</p>
-        </div>
-        <div class="fun-fact-card">
-          <span class="fun-fact-icon">⛷️</span>
-          <p>Enjoy skiing and snowboarding in the mountains as well as exploring nature trails.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
-      <p class="mb-0">© 2026 Christoph Johannes Weber. All rights reserved.</p>
+      <div class="footer-inner">
+        <div class="footer-id">
+          <span class="footer-name">Christoph J. Weber</span>
+          <span class="footer-role">AI &amp; Film research · HFF Munich &amp; LMU Munich</span>
+        </div>
+        <ul class="footer-links" aria-label="Profiles">
+          <li><a href="https://www.hff-muenchen.de/de_DE/lehrstuhl-ki-team" target="_blank" rel="noopener" title="AI Chair, HFF Munich" aria-label="AI Chair at HFF Munich"><i class="fas fa-briefcase" aria-hidden="true"></i></a></li>
+          <li><a href="https://scholar.google.com/citations?user=oUQxF1EAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/chris-j-weber" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/christoph-j-weber/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+          <li><a href="https://dl.acm.org/profile/99661240538" target="_blank" rel="noopener" title="ACM DL" aria-label="ACM Digital Library"><i class="fas fa-university" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.researchgate.net/profile/Christoph-Weber-37" target="_blank" rel="noopener" title="ResearchGate" aria-label="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">© 2026 Christoph Johannes Weber. All rights reserved.</p>
+        <a href="#top">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+      </div>
     </div>
   </footer>
 
