@@ -27,5 +27,20 @@
     "logoText": "VR",
     "useSvgLogo": false,
     "splatLogo": true
+  },
+  {
+    "id": "ai-sound-design",
+    "title": "AI Sound Design",
+    "subtitle": "AI-assisted sound design for film, inside Pro Tools",
+    "description": "An open-source Pro Tools plugin for film sound design: spotting, sound recommendation and generation, plus synthetic reference audio, which uses generated sound only to find a matching real recording in a sound library.",
+    "status": "Research",
+    "tags": ["Sound Design", "Pro Tools", "Video-to-Audio", "Open Source"],
+    "image": "images/ai_sound_design_preview.jpg",
+    "video": "https://ai-sound-design.github.io/assets/video/mode-hybrid.mp4",
+    "videoPoster": "https://ai-sound-design.github.io/assets/img/mode-hybrid-poster.jpg",
+    "link": "https://ai-sound-design.github.io/",
+    "logoText": "SD",
+    "logoImage": "images/ai_sound_design_mark.svg",
+    "useSvgLogo": false
   }
 ]

@@ -1,5 +1,5 @@
 // Bump this when data/assets change so browsers fetch fresh files.
-const ASSET_VERSION = "7";
+const ASSET_VERSION = "8";
 const dataUrl = (name) => `${name}?v=${ASSET_VERSION}`;
 
 // --- UI enhancements: reveal-on-scroll, subtle parallax, scrollspy ---
@@ -477,7 +477,11 @@ const init = () => {
           const leadMarkup = lead ? `<span class="wordmark-lead">${lead}</span>` : "";
           brandMarkup = `<h3 class="project-card-title project-wordmark mb-0" aria-label="${proj.title}">${leadMarkup}<span class="wordmark-glyph"><canvas class="splat-mark-canvas" aria-hidden="true"></canvas></span><span class="wordmark-rest">${proj.title.slice(at + 1)}</span></h3>`;
         } else {
-          brandMarkup = `<span class="project-logo-mark vr-setdesigner-mark">${proj.logoText}</span><h3 class="project-card-title mb-0">${proj.title}</h3>`;
+          // Square mark: the project's own icon when it has one, else its initials.
+          const mark = proj.logoImage
+            ? `<img class="project-logo-mark project-logo-img" src="${proj.logoImage}" alt="" aria-hidden="true">`
+            : `<span class="project-logo-mark vr-setdesigner-mark">${proj.logoText}</span>`;
+          brandMarkup = `${mark}<h3 class="project-card-title mb-0">${proj.title}</h3>`;
         }
 
         // Prefer a walkthrough video when the project provides one; the

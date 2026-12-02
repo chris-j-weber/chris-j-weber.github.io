@@ -392,6 +392,7 @@ a:hover { color: #b9c6ff; }
   border: 1px solid var(--border);
 }
 .vr-setdesigner-mark { color: var(--accent-soft); }
+.project-logo-img { display: block; object-fit: cover; }
 
 /* Wordmark lockup: a coloured glyph stands in for one letter of the name
    (usually the first), the rest of the name is text (no square badge). */
