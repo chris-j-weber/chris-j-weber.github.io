@@ -1,5 +1,5 @@
 // Bump this when data/assets change so browsers fetch fresh files.
-const ASSET_VERSION = "11";
+const ASSET_VERSION = "12";
 const dataUrl = (name) => `${name}?v=${ASSET_VERSION}`;
 
 // --- UI enhancements: reveal-on-scroll, subtle parallax, scrollspy ---
@@ -537,7 +537,8 @@ const renderSkillRow = (cat) => {
 const init = () => {
   initUiEnhancements();
 
-  // Load projects — rendered as a horizontal, rotating carousel
+  // Load projects — rendered as a horizontal, rotating carousel.
+  // Cards appear in file order: projects.json lists the newest project first.
   fetch(dataUrl("projects.json"))
     .then((response) => response.json())
     .then((projects) => {

@@ -1,17 +1,18 @@
 [
   {
-    "id": "asset-hub",
-    "title": "Asset Hub",
-    "subtitle": "One platform for every AI-generated asset",
-    "description": "A central platform where AI generators and LLMs create, refine, and manage digital assets—including images, video, audio, 3D, and splats. Offered as an open-source app you can self-host, on cloud or on-premise.",
-    "status": "Live",
-    "tags": ["Generative AI", "Multi-Modal", "Open Source", "Self-Hosted"],
-    "image": "images/asset_hub_preview.png",
-    "video": "https://ai-asset-hub.github.io/assets/walkthrough.mp4",
-    "videoPoster": "https://ai-asset-hub.github.io/assets/walkthrough-poster.jpg",
-    "link": "https://ai-asset-hub.github.io/",
-    "logoText": "A",
-    "useSvgLogo": true
+    "id": "ai-sound-design",
+    "title": "AI Sound Design",
+    "subtitle": "AI-assisted sound design for film, inside Pro Tools",
+    "description": "An open-source Pro Tools plugin for film sound design: spotting, sound recommendation and generation, plus synthetic reference audio, which uses generated sound only to find a matching real recording in a sound library.",
+    "status": "Research",
+    "tags": ["Sound Design", "Pro Tools", "Video-to-Audio", "Open Source"],
+    "image": "images/ai_sound_design_preview.jpg",
+    "video": "https://ai-sound-design.github.io/assets/video/mode-hybrid.mp4",
+    "videoPoster": "https://ai-sound-design.github.io/assets/img/mode-hybrid-poster.jpg",
+    "link": "https://ai-sound-design.github.io/",
+    "logoText": "SD",
+    "logoImage": "images/ai_sound_design_mark.svg",
+    "useSvgLogo": false
   },
   {
     "id": "virtual-splat-designer",
@@ -29,18 +30,17 @@
     "splatLogo": true
   },
   {
-    "id": "ai-sound-design",
-    "title": "AI Sound Design",
-    "subtitle": "AI-assisted sound design for film, inside Pro Tools",
-    "description": "An open-source Pro Tools plugin for film sound design: spotting, sound recommendation and generation, plus synthetic reference audio, which uses generated sound only to find a matching real recording in a sound library.",
-    "status": "Research",
-    "tags": ["Sound Design", "Pro Tools", "Video-to-Audio", "Open Source"],
-    "image": "images/ai_sound_design_preview.jpg",
-    "video": "https://ai-sound-design.github.io/assets/video/mode-hybrid.mp4",
-    "videoPoster": "https://ai-sound-design.github.io/assets/img/mode-hybrid-poster.jpg",
-    "link": "https://ai-sound-design.github.io/",
-    "logoText": "SD",
-    "logoImage": "images/ai_sound_design_mark.svg",
-    "useSvgLogo": false
+    "id": "asset-hub",
+    "title": "Asset Hub",
+    "subtitle": "One platform for every AI-generated asset",
+    "description": "A central platform where AI generators and LLMs create, refine, and manage digital assets—including images, video, audio, 3D, and splats. Offered as an open-source app you can self-host, on cloud or on-premise.",
+    "status": "Live",
+    "tags": ["Generative AI", "Multi-Modal", "Open Source", "Self-Hosted"],
+    "image": "images/asset_hub_preview.png",
+    "video": "https://ai-asset-hub.github.io/assets/walkthrough.mp4",
+    "videoPoster": "https://ai-asset-hub.github.io/assets/walkthrough-poster.jpg",
+    "link": "https://ai-asset-hub.github.io/",
+    "logoText": "A",
+    "useSvgLogo": true
   }
 ]
