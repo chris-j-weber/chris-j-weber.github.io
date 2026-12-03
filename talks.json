@@ -1,4 +1,10 @@
 [   {
+      "title": "AI Focus Seminar",
+      "location": "HFF Munich",
+      "date": "2022 – 2026",
+      "description": "Core seminar exploring AI applications in film and media, including generative tools, authorship, and creative process design."
+    },
+    {
       "title": "Guest lecture in media technology",
       "location": "LMU, Munich",
       "date": "2025",
@@ -17,12 +23,6 @@
       "location": "WaveLab, HFF Munich",
       "date": "2024",
       "description": "Invited guest talk discussing AI integration into contemporary film production workflows and tools."
-    },
-    {
-      "title": "AI Focus Seminar",
-      "location": "HFF Munich",
-      "date": "2024, 2023, 2022",
-      "description": "Core seminar exploring AI applications in film and media, including generative tools, authorship, and creative process design."
     },
     {
       "title": "VFX & AI",
