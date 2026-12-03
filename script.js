@@ -1,5 +1,5 @@
 // Bump this when data/assets change so browsers fetch fresh files.
-const ASSET_VERSION = "10";
+const ASSET_VERSION = "11";
 const dataUrl = (name) => `${name}?v=${ASSET_VERSION}`;
 
 // --- UI enhancements: reveal-on-scroll, subtle parallax, scrollspy ---
@@ -501,7 +501,8 @@ const initPublications = (pubs) => {
 };
 
 // --- CV rows (talks, experience, education): date left, entry right ---
-const cvRow = ({ when, title, link, where, text }, tag = "h3") => `
+// `topics` lists what a recurring course covered in a given year.
+const cvRow = ({ when, title, link, where, text, topics }, tag = "h3") => `
   <article class="cv-row">
     <div class="cv-when">${when || ""}</div>
     <div class="cv-what">
@@ -510,6 +511,10 @@ const cvRow = ({ when, title, link, where, text }, tag = "h3") => `
         : title}</${tag}>
       ${where ? `<div class="cv-where">${where}</div>` : ""}
       ${text ? `<p>${text}</p>` : ""}
+      ${topics && topics.length
+        ? `<ul class="cv-topics">${topics.map((t) =>
+            `<li><span class="cv-topic-year">${t.year}</span><span>${t.topic}</span></li>`).join("")}</ul>`
+        : ""}
     </div>
   </article>`;
 
@@ -668,6 +673,7 @@ const init = () => {
         link: talk.link,
         where: talk.location,
         text: talk.description,
+        topics: talk.topics,
       })).join("");
     });
 
