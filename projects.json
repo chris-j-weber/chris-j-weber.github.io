@@ -2,8 +2,8 @@
   {
     "id": "ai-sound-design",
     "title": "AI Sound Design",
-    "subtitle": "AI-assisted sound design for film, inside Pro Tools",
-    "description": "An open-source Pro Tools plugin for film sound design: spotting, sound recommendation and generation, plus synthetic reference audio, which uses generated sound only to find a matching real recording in a sound library.",
+    "subtitle": "Open-source AI tools for film sound design",
+    "description": "Spotting, sound recommendation, generation and a hybrid of the three, as a Pro Tools plugin or in the browser: an open-source stack of AI backend, web UI, installer and BBC sound index, studied with professional film sound designers.",
     "status": "Research",
     "tags": ["Sound Design", "Pro Tools", "Video-to-Audio", "Open Source"],
     "image": "images/ai_sound_design_preview.jpg",
